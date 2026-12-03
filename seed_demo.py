@@ -1,8 +1,8 @@
 """seed_demo.py: two weeks of simulated history in runs/demo.db (dated in the past, via the virtual clock).
 
 Two events are hidden in it for the pipeline report to find: one day where something broke, and a new agent
-version. Langfuse back-dating is NOT done here: the SDK stamps spans with the real clock, so the history goes
-only to SQLite (and runs/demo_traces.jsonl).
+version. The history goes to SQLite and, when Langfuse keys are set, to Langfuse with its original dates
+(obs/backfill.py, via OpenTelemetry). Use --no-langfuse to skip that.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
 from obs import clock, tracing
-from obs.env import load_env
+from obs.env import langfuse_configured, load_env
 from simulate import TURN_TEXTS, run_conversation
 
 DAYS = 14
@@ -46,6 +46,9 @@ def main() -> None:
                              mock_kwargs={"error_rate": 0.55, "latency_mult": 3.0} if broken else {})
     n_turns = conn.execute("select count(*) from turns").fetchone()[0]
     print(f"seeded {n_turns} turns over {DAYS} days -> {db_path}")
+    if "--no-langfuse" not in sys.argv and langfuse_configured():
+        from obs.backfill import backfill
+        print(f"sent {backfill('runs/demo_traces.jsonl')} observations to Langfuse with original timestamps")
 
 
 if __name__ == "__main__":
