@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-REPORT = ROOT / "OBSERVABILITY_REPORT.md"
+REPORT = ROOT / "REPORT.md"
 CODE = ["API/harness/loop.py", "API/harness/tools.py", "db/store.py", "analytics/transform.py", "shared/config.py"]
 SKIP_DIRS = {".venv", ".git", "runs", "__pycache__", ".pytest_cache", ".ruff_cache", "dq_guardian.egg-info", "results"}
 SKIP_FILES = {".env", ".env.txt"}
