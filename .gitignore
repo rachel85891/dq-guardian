@@ -5,3 +5,7 @@ results/_state_*/
 .env
 *.egg-info/
 .ruff_cache/
+runs/
+.env
+.env.txt
+*.zip

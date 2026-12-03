@@ -6,13 +6,14 @@ build-backend = "setuptools.build_meta"
 name = "dq-guardian"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["anthropic==2.3.0", "claude-agent-sdk==0.2.174", "mcp==2.3.0"]
+dependencies = ["anthropic==2.3.0", "claude-agent-sdk==0.2.174", "mcp==2.3.0", "langfuse>=3"]
 
 [project.optional-dependencies]
 test = ["pytest==9.1.1"]
 
 [tool.setuptools]
-packages = ["shared", "API", "API.harness", "SDK"]
+packages = ["shared", "API", "API.harness", "SDK", "obs", "db", "analytics"]
+package-data = { db = ["schema.sql"] }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
